@@ -3,13 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CASNOS جيجل — متابعة طعون CRPLQ 2027</title>
+  <title>متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق — CASNOS جيجل</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #f1f5f9; margin: 0; }
-    .tab-active { background-color: #1e3a8a !important; color: #fff !important; }
+    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #eef2f7; margin: 0; }
+    .tab-active { background-color: #163a70 !important; color: #fff !important; }
     .hidden { display: none !important; }
+    .hero-banner {
+      background: linear-gradient(135deg, #0b2447 0%, #163a70 55%, #1d4e89 100%);
+    }
     @media print {
       body * { visibility: hidden; }
       #pdf-print-area, #pdf-print-area * { visibility: visible; }
@@ -21,25 +24,48 @@
 <body class="text-slate-800">
 
   <!-- Header -->
-  <header class="bg-blue-950 text-white shadow-lg no-print">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div>
-        <p class="text-xs text-sky-300 font-semibold">الصندوق الوطني للضمان الاجتماعي لغير الأجراء — الوكالة الولائية جيجل</p>
-        <h1 class="text-lg md:text-xl font-extrabold">متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق CRPLQ</h1>
+  <header class="hero-banner text-white shadow-lg no-print border-b-4 border-amber-400">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <!-- شعار كاسنوس مع ميزان العدالة -->
+        <div class="relative shrink-0 bg-white/95 rounded-2xl p-2 shadow-md border border-amber-300/80">
+          <svg width="64" height="64" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="شعار كاسنوس وميزان العدالة">
+            <!-- معين كاسنوس الأزرق -->
+            <path d="M60 12L78 30L60 48L42 30L60 12Z" fill="#13489A"/>
+            <path d="M60 72L78 90L60 108L42 90L60 72Z" fill="#13489A"/>
+            <path d="M12 60L30 42L48 60L30 78L12 60Z" fill="#13489A"/>
+            <path d="M72 60L90 42L108 60L90 78L72 60Z" fill="#13489A"/>
+            <path d="M46 34C52 38 68 54 74 60C68 66 52 82 46 86L39 79L59 60L39 41L46 34Z" fill="#0F3A7D"/>
+            <path d="M74 34L81 41L61 60L81 79L74 86C68 82 52 66 46 60C52 54 68 38 74 34Z" fill="#1D5EC2" fill-opacity="0.88"/>
+            <!-- ميزان العدالة الذهبي في المنتصف -->
+            <circle cx="60" cy="60" r="21" fill="#0B2447" stroke="#FBBF24" stroke-width="2.5"/>
+            <path d="M60 45V74M49 74H71M45 53H75" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M45 53L40 64H50L45 53Z" fill="#FBBF24"/>
+            <path d="M75 53L70 64H80L75 53Z" fill="#FBBF24"/>
+            <path d="M39 64C39 67.5 42 70 45 70C48 70 51 67.5 51 64H39Z" fill="#F59E0B"/>
+            <path d="M69 64C69 67.5 72 70 75 70C78 70 81 67.5 81 64H69Z" fill="#F59E0B"/>
+          </svg>
+        </div>
+        <div>
+          <p class="text-xs text-amber-300 font-bold tracking-wide">CASNOS — الصندوق الوطني للضمان الاجتماعي لغير الأجراء • الوكالة الولائية جيجل</p>
+          <h1 class="text-base md:text-xl font-extrabold leading-snug">متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق</h1>
+          <p class="text-[11px] text-sky-200">CRPLQ • نظام متابعة القرارات والتخفيضات والآجال القانونية</p>
+        </div>
       </div>
+
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">تصدير Excel/CSV</button>
-        <label class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
+        <label class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer border border-white/15">
           استيراد CSV
           <input type="file" accept=".csv" class="hidden" onchange="importCSV(event)">
         </label>
-        <button type="button" onclick="toggleLang()" id="langBtn" class="bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-bold px-3 py-2 rounded-lg">FR</button>
+        <button type="button" onclick="toggleLang()" id="langBtn" class="bg-amber-400 hover:bg-amber-500 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg">FR</button>
       </div>
     </div>
   </header>
 
   <!-- Navigation Tabs -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print shadow-sm">
     <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1 py-2">
       <button type="button" onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap">لوحة القيادة</button>
       <button type="button" onclick="switchTab('appeals')" id="tab-appeals" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">سجل الطعون</button>
@@ -54,8 +80,11 @@
 
     <!-- 1. Dashboard -->
     <section id="sec-dashboard" class="tab-sec space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <h2 class="text-xl font-extrabold text-blue-950">لوحة القيادة والمؤشرات</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div>
+          <h2 class="text-lg font-extrabold text-blue-950">لوحة القيادة والمؤشرات</h2>
+          <p class="text-xs text-slate-500">إدارة ملفات الطعون المسبقة وحالة التسديد المحلية</p>
+        </div>
         <button type="button" onclick="openAddModal()" class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">
           <span class="text-lg leading-none">＋</span>
           <span>إضافة طعن جديد</span>
@@ -66,12 +95,12 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <h3 class="font-bold text-slate-700 mb-3">توزيع قرارات اللجنة (مقبول / مرفوض)</h3>
-          <div id="decisionSummary" class="space-y-2 text-sm"></div>
+          <h3 class="font-bold text-blue-950 mb-3">توزيع قرارات اللجنة (مقبول / مرفوض)</h3>
+          <div id="decisionSummary" class="space-y-3 text-sm"></div>
         </div>
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-          <h3 class="font-bold text-slate-700 mb-3">توزيع الطعون حسب الطبيعة</h3>
-          <div id="reasonSummary" class="space-y-2 text-sm"></div>
+          <h3 class="font-bold text-blue-950 mb-3">توزيع الطعون حسب الطبيعة</h3>
+          <div id="reasonSummary" class="space-y-3 text-sm"></div>
         </div>
       </div>
     </section>
@@ -81,8 +110,8 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <h2 class="text-xl font-extrabold text-blue-950">سجل الطعون</h2>
         <div class="flex flex-wrap gap-2">
-          <input type="text" id="searchInput" oninput="renderAppeals()" placeholder="بحث بالاسم، رقم التسجيل، الهاتف..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64">
-          <select id="filterDecision" onchange="renderAppeals()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <input type="text" id="searchInput" oninput="renderAppeals()" placeholder="بحث بالاسم، رقم التسجيل، الهاتف..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64 bg-white">
+          <select id="filterDecision" onchange="renderAppeals()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
             <option value="">كل القرارات</option>
             <option value="مقبول">مقبول</option>
             <option value="مرفوض">مرفوض</option>
@@ -449,10 +478,10 @@
       const d50 = getDiscount50Unpaid().length;
 
       document.getElementById('kpi-cards').innerHTML =
-        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><p class="text-xs text-slate-500">إجمالي الطعون</p><p class="text-2xl font-extrabold text-blue-950">' + total + '</p></div>' +
-        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-200"><p class="text-xs text-emerald-700">الطعون المقبولة</p><p class="text-2xl font-extrabold text-emerald-700">' + accepted + '</p></div>' +
-        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-red-200"><p class="text-xs text-red-700">الطعون المرفوضة</p><p class="text-2xl font-extrabold text-red-700">' + rejected + '</p></div>' +
-        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200"><p class="text-xs text-amber-700">تخفيض 50% غير مسدد</p><p class="text-2xl font-extrabold text-amber-700">' + d50 + '</p></div>';
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border-r-4 border-blue-900"><p class="text-xs text-slate-500">إجمالي الطعون</p><p class="text-2xl font-extrabold text-blue-950">' + total + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border-r-4 border-emerald-600"><p class="text-xs text-emerald-700">الطعون المقبولة</p><p class="text-2xl font-extrabold text-emerald-700">' + accepted + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border-r-4 border-red-600"><p class="text-xs text-red-700">الطعون المرفوضة</p><p class="text-2xl font-extrabold text-red-700">' + rejected + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border-r-4 border-amber-500"><p class="text-xs text-amber-700">تخفيض 50% غير مسدد</p><p class="text-2xl font-extrabold text-amber-700">' + d50 + '</p></div>';
 
       document.getElementById('decisionSummary').innerHTML =
         renderBar('مقبول', accepted, total, 'bg-emerald-600') +
@@ -477,7 +506,7 @@
         const f = calcFinancials(a);
         const dl = calcDeadline(a.notifyDate);
         const decBadge = a.decision === 'مقبول' ? 'bg-emerald-100 text-emerald-700' : a.decision === 'مرفوض' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600';
-        return '<tr class="hover:bg-slate-50"><td class="p-3 font-bold">' + a.appealNo + '</td><td class="p-3">' + (a.sessionNo || '-') + '</td><td class="p-3">' + a.regNo + '</td><td class="p-3 font-semibold">' + a.fullName + '</td><td class="p-3"><a href="tel:' + a.phone + '" class="text-blue-700 font-bold underline">' + (a.phone || '-') + '</a></td><td class="p-3 text-xs">' + a.reason + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + decBadge + '">' + (a.decision || 'قيد الدراسة') + '</span></td><td class="p-3">' + (a.exemptionRate || 0) + '%</td><td class="p-3 font-bold">' + fmtMoney(f.remaining) + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + dl.cls + '">' + dl.text + '</span></td><td class="p-3 flex gap-1 justify-center"><button type="button" onclick="openEditModal(\'' + a.id + '\')" class="bg-blue-900 text-white text-xs px-2 py-1 rounded">تحيين</button><button type="button" onclick="openPDF(\'' + a.id + '\')" class="bg-amber-500 text-blue-950 text-xs px-2 py-1 rounded font-bold">PDF</button><button type="button" onclick="deleteAppeal(\'' + a.id + '\')" class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded">حذف</button></td></tr>';
+        return '<tr class="hover:bg-slate-50"><td class="p-3 font-bold">' + a.appealNo + '</td><td class="p-3">' + (a.sessionNo || '-') + '</td><td class="p-3">' + a.regNo + '</td><td class="p-3 font-semibold">' + a.fullName + '</td><td class="p-3"><a href="tel:' + a.phone + '" class="text-blue-700 font-bold underline">' + (a.phone || '-') + '</a></td><td class="p-3 text-xs">' + a.reason + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + decBadge + '">' + (a.decision || 'قيد الدراسة') + '</span></td><td class="p-3">' + (a.exemptionRate || 0) + '%</td><td class="p-3 font-bold">' + fmtMoney(f.remaining) + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + dl.cls + '">' + dl.text + '</span></td><td class="p-3 flex gap-1 justify-center"><button type="button" onclick="openEditModal(\'' + a.id + '\')" class="bg-blue-900 text-white text-xs px-2 py-1 rounded">تحيين</button><button type="button" onclick="openPDF(\'' + a.id + '\')" class="bg-amber-400 text-slate-950 text-xs px-2 py-1 rounded font-bold">PDF</button><button type="button" onclick="deleteAppeal(\'' + a.id + '\')" class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded">حذف</button></td></tr>';
       }).join('') || '<tr><td colspan="11" class="p-6 text-center text-slate-400">لا توجد طعون مسجلة بعد.</td></tr>';
     }
 
@@ -540,7 +569,10 @@
       if (!a) return;
       const f = calcFinancials(a);
       document.getElementById('pdf-print-area').innerHTML =
-        '<div class="text-center border-b-2 border-blue-950 pb-4"><p class="font-bold">الجمهورية الجزائرية الديمقراطية الشعبية</p><p class="font-bold text-blue-950">الصندوق الوطني للضمان الاجتماعي لغير الأجراء — الوكالة الولائية جيجل</p><p class="text-base font-extrabold mt-2 underline">قرار اللجنة المحلية المؤهلة للطعن المسبق CRPLQ</p></div>' +
+        '<div class="flex items-center justify-between border-b-2 border-blue-950 pb-4 gap-4">' +
+          '<div class="text-right"><p class="font-bold">الجمهورية الجزائرية الديمقراطية الشعبية</p><p class="font-bold text-blue-950">CASNOS — الوكالة الولائية جيجل</p><p class="text-base font-extrabold mt-1 underline">متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق</p></div>' +
+          '<div class="text-xs text-amber-700 font-extrabold border border-amber-400 px-3 py-2 rounded-lg">⚖️ CRPLQ</div>' +
+        '</div>' +
         '<div class="grid grid-cols-2 gap-3 text-xs"><p><strong>رقم الطعن:</strong> ' + a.appealNo + '</p><p><strong>رقم الجلسة:</strong> ' + (a.sessionNo || '—') + '</p><p><strong>اللقب والاسم:</strong> ' + a.fullName + '</p><p><strong>رقم التسجيل:</strong> ' + a.regNo + '</p><p><strong>رقم الهاتف:</strong> ' + (a.phone || '—') + '</p><p><strong>النشاط:</strong> ' + (a.activity || '—') + '</p><p class="col-span-2"><strong>طبيعة الطعن:</strong> ' + a.reason + '</p></div>' +
         '<div class="bg-slate-50 border p-4 rounded-lg space-y-2"><p><strong>قرار اللجنة:</strong> ' + (a.decision || 'قيد الدراسة') + '</p><p><strong>نسبة الإعفاء:</strong> ' + (a.exemptionRate || 0) + '% — <strong>مبلغ الإعفاء:</strong> ' + fmtMoney(f.exempt) + '</p><p><strong>المتبقي بعد الدفع:</strong> ' + fmtMoney(f.remaining) + '</p><p><strong>التسبيب:</strong> ' + (a.justification || '—') + '</p></div>' +
         '<div class="flex justify-between pt-8 text-xs font-bold"><p>جيجل في: ' + new Date().toISOString().slice(0,10) + '</p><p>رئيس اللجنة المحلية للطعن المسبق</p></div>';
@@ -558,7 +590,7 @@
     function exportCSV() {
       let csv = '\uFEFFرقم الطعن,رقم الجلسة,رقم التسجيل,اللقب والاسم,الهاتف,طبيعة الطعن,القرار,نسبة الإعفاء,الغرامات,الاشتراكات,المدفوع\n';
       appeals.forEach(a => csv += '"' + a.appealNo + '","' + a.sessionNo + '","' + a.regNo + '","' + a.fullName + '","' + a.phone + '","' + a.reason + '","' + a.decision + '","' + a.exemptionRate + '","' + a.penaltiesAmount + '","' + a.contribAmount + '","' + a.paidAmount + '"\n');
-      downloadFile(csv, 'GESTION_CRP_2027.csv');
+      downloadFile(csv, 'CRPLQ_JIJEL_2027.csv');
     }
 
     function importCSV(e) {
