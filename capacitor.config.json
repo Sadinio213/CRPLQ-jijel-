@@ -1,6 +1,6 @@
 {
   "appId": "dz.casnos.jijel.crp2027",
-  "appName": "GESTION CRP 2027",
+  "appName": "متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق",
   "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
