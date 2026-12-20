@@ -1,0 +1,15 @@
+{
+  "appId": "dz.casnos.jijel.crp2027",
+  "appName": "GESTION CRP 2027",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  }
+}
