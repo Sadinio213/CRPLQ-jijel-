@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CASNOS جيجل — متابعة طعون CRPLQ 2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #f1f5f9; }
+    .tab-active { background-color: #1e3a8a; color: #fff; }
+    @media print {
+      body * { visibility: hidden; }
+      #pdf-print-area, #pdf-print-area * { visibility: visible; }
+      #pdf-print-area { position: absolute; left: 0; top: 0; width: 100%; background: white; padding: 24px; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+
+  <!-- Header -->
+  <header class="bg-blue-950 text-white shadow-lg no-print">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div>
+        <p class="text-xs text-sky-300 font-semibold">الصندوق الوطني للضمان الاجتماعي لغير الأجراء — الوكالة الولائية جيجل</p>
+        <h1 class="text-lg md:text-xl font-extrabold">متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق CRPLQ</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition">تصدير Excel/CSV</button>
+        <label class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer transition">
+          استيراد CSV
+          <input type="file" accept=".csv" class="hidden" onchange="importCSV(event)">
+        </label>
+        <button onclick="toggleLang()" id="langBtn" class="bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-bold px-3 py-2 rounded-lg transition">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1 py-2">
+      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap">لوحة القيادة</button>
+      <button onclick="switchTab('appeals')" id="tab-appeals" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">سجل الطعون</button>
+      <button onclick="switchTab('discount50')" id="tab-discount50" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">متابعة تخفيض 50%</button>
+      <button onclick="switchTab('sessions')" id="tab-sessions" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الجلسات</button>
+      <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الإحصائيات</button>
+      <button onclick="switchTab('justifications')" id="tab-justifications" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">تسبيب القرار</button>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 py-6 no-print">
+
+    <!-- 1. Dashboard -->
+    <section id="sec-dashboard" class="tab-sec space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <h2 class="text-xl font-extrabold text-blue-950">لوحة القيادة والمؤشرات</h2>
+        <!-- الوحيدة في التطبيق: أيقونة إضافة طعن جديد داخل لوحة القيادة فقط -->
+        <button onclick="openAddModal()" class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition">
+          <span class="text-lg leading-none">＋</span>
+          <span>إضافة طعن جديد</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="kpi-cards"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <h3 class="font-bold text-slate-700 mb-3">توزيع قرارات اللجنة (مقبول / مرفوض)</h3>
+          <canvas id="decisionChart" height="220"></canvas>
+        </div>
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+          <h3 class="font-bold text-slate-700 mb-3">توزيع الطعون حسب الطبيعة</h3>
+          <canvas id="reasonChart" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Appeals Register -->
+    <section id="sec-appeals" class="tab-sec hidden space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <h2 class="text-xl font-extrabold text-blue-950">سجل الطعون</h2>
+        <div class="flex flex-wrap gap-2">
+          <input type="text" id="searchInput" oninput="renderAppeals()" placeholder="بحث بالاسم، رقم التسجيل، الهاتف..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <select id="filterDecision" onchange="renderAppeals()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
+            <option value="">كل القرارات</option>
+            <option value="مقبول">مقبول</option>
+            <option value="مرفوض">مرفوض</option>
+            <option value="قيد الدراسة">قيد الدراسة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-blue-950 text-white text-xs">
+            <tr>
+              <th class="p-3">رقم الطعن</th>
+              <th class="p-3">الجلسة</th>
+              <th class="p-3">رقم التسجيل</th>
+              <th class="p-3">اللقب والاسم</th>
+              <th class="p-3">رقم الهاتف</th>
+              <th class="p-3">طبيعة الطعن</th>
+              <th class="p-3">القرار</th>
+              <th class="p-3">نسبة الإعفاء</th>
+              <th class="p-3">المتبقي بعد الدفع</th>
+              <th class="p-3">الأجل القانوني (30 يوماً)</th>
+              <th class="p-3 text-center">إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="appeals-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 50% Discount Unpaid Follow-up -->
+    <section id="sec-discount50" class="tab-sec hidden space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-blue-950">المستفيدون من تخفيض 50% (غير المسددين)</h2>
+          <p class="text-xs text-slate-500">الطعون المقبولة لإلغاء الزيادات والغرامات بنسبة 50% والتي لا يزال بها مبلغ متبقٍ غير مدفوع.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="copyDiscount50List()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-lg">نسخ القائمة</button>
+          <button onclick="exportDiscount50CSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">تصدير CSV</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-amber-600 text-white text-xs">
+            <tr>
+              <th class="p-3">#</th>
+              <th class="p-3">رقم الطعن</th>
+              <th class="p-3">رقم التسجيل</th>
+              <th class="p-3">اللقب والاسم</th>
+              <th class="p-3">رقم الهاتف</th>
+              <th class="
