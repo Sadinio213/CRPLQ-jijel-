@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CASNOS جيجل — متابعة طعون CRPLQ 2027</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #f1f5f9; }
-    .tab-active { background-color: #1e3a8a; color: #fff; }
+    body { font-family: 'Cairo', Tahoma, Arial, sans-serif; background-color: #f1f5f9; margin: 0; }
+    .tab-active { background-color: #1e3a8a !important; color: #fff !important; }
+    .hidden { display: none !important; }
     @media print {
       body * { visibility: hidden; }
       #pdf-print-area, #pdf-print-area * { visibility: visible; }
@@ -28,12 +28,12 @@
         <h1 class="text-lg md:text-xl font-extrabold">متابعة طعون اللجنة المحلية المؤهلة للطعن المسبق CRPLQ</h1>
       </div>
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg transition">تصدير Excel/CSV</button>
-        <label class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer transition">
+        <button type="button" onclick="exportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-lg">تصدير Excel/CSV</button>
+        <label class="bg-slate-700 hover:bg-slate-600 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer">
           استيراد CSV
           <input type="file" accept=".csv" class="hidden" onchange="importCSV(event)">
         </label>
-        <button onclick="toggleLang()" id="langBtn" class="bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-bold px-3 py-2 rounded-lg transition">FR</button>
+        <button type="button" onclick="toggleLang()" id="langBtn" class="bg-amber-500 hover:bg-amber-600 text-blue-950 text-xs font-bold px-3 py-2 rounded-lg">FR</button>
       </div>
     </div>
   </header>
@@ -41,12 +41,12 @@
   <!-- Navigation Tabs -->
   <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
     <div class="max-w-7xl mx-auto px-4 flex overflow-x-auto gap-1 py-2">
-      <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap">لوحة القيادة</button>
-      <button onclick="switchTab('appeals')" id="tab-appeals" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">سجل الطعون</button>
-      <button onclick="switchTab('discount50')" id="tab-discount50" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">متابعة تخفيض 50%</button>
-      <button onclick="switchTab('sessions')" id="tab-sessions" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الجلسات</button>
-      <button onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الإحصائيات</button>
-      <button onclick="switchTab('justifications')" id="tab-justifications" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">تسبيب القرار</button>
+      <button type="button" onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn tab-active px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap">لوحة القيادة</button>
+      <button type="button" onclick="switchTab('appeals')" id="tab-appeals" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">سجل الطعون</button>
+      <button type="button" onclick="switchTab('discount50')" id="tab-discount50" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">متابعة تخفيض 50%</button>
+      <button type="button" onclick="switchTab('sessions')" id="tab-sessions" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الجلسات</button>
+      <button type="button" onclick="switchTab('stats')" id="tab-stats" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">الإحصائيات</button>
+      <button type="button" onclick="switchTab('justifications')" id="tab-justifications" class="tab-btn px-4 py-2 rounded-lg text-sm font-bold text-slate-600 hover:bg-slate-100 whitespace-nowrap">تسبيب القرار</button>
     </div>
   </nav>
 
@@ -56,8 +56,7 @@
     <section id="sec-dashboard" class="tab-sec space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <h2 class="text-xl font-extrabold text-blue-950">لوحة القيادة والمؤشرات</h2>
-        <!-- الوحيدة في التطبيق: أيقونة إضافة طعن جديد داخل لوحة القيادة فقط -->
-        <button onclick="openAddModal()" class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-md transition">
+        <button type="button" onclick="openAddModal()" class="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white font-bold px-5 py-2.5 rounded-xl shadow-md">
           <span class="text-lg leading-none">＋</span>
           <span>إضافة طعن جديد</span>
         </button>
@@ -68,11 +67,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
           <h3 class="font-bold text-slate-700 mb-3">توزيع قرارات اللجنة (مقبول / مرفوض)</h3>
-          <canvas id="decisionChart" height="220"></canvas>
+          <div id="decisionSummary" class="space-y-2 text-sm"></div>
         </div>
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
           <h3 class="font-bold text-slate-700 mb-3">توزيع الطعون حسب الطبيعة</h3>
-          <canvas id="reasonChart" height="220"></canvas>
+          <div id="reasonSummary" class="space-y-2 text-sm"></div>
         </div>
       </div>
     </section>
@@ -82,7 +81,7 @@
       <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <h2 class="text-xl font-extrabold text-blue-950">سجل الطعون</h2>
         <div class="flex flex-wrap gap-2">
-          <input type="text" id="searchInput" oninput="renderAppeals()" placeholder="بحث بالاسم، رقم التسجيل، الهاتف..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64 focus:outline-none focus:ring-2 focus:ring-blue-600">
+          <input type="text" id="searchInput" oninput="renderAppeals()" placeholder="بحث بالاسم، رقم التسجيل، الهاتف..." class="border border-slate-300 rounded-lg px-3 py-2 text-sm w-64">
           <select id="filterDecision" onchange="renderAppeals()" class="border border-slate-300 rounded-lg px-3 py-2 text-sm">
             <option value="">كل القرارات</option>
             <option value="مقبول">مقبول</option>
@@ -91,7 +90,6 @@
           </select>
         </div>
       </div>
-
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
         <table class="w-full text-sm text-right">
           <thead class="bg-blue-950 text-white text-xs">
@@ -105,7 +103,7 @@
               <th class="p-3">القرار</th>
               <th class="p-3">نسبة الإعفاء</th>
               <th class="p-3">المتبقي بعد الدفع</th>
-              <th class="p-3">الأجل القانوني (30 يوماً)</th>
+              <th class="p-3">الأجل (30 ي)</th>
               <th class="p-3 text-center">إجراءات</th>
             </tr>
           </thead>
@@ -114,7 +112,7 @@
       </div>
     </section>
 
-    <!-- 3. 50% Discount Unpaid Follow-up -->
+    <!-- 3. Discount 50% -->
     <section id="sec-discount50" class="tab-sec hidden space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
@@ -122,18 +120,466 @@
           <p class="text-xs text-slate-500">الطعون المقبولة لإلغاء الزيادات والغرامات بنسبة 50% والتي لا يزال بها مبلغ متبقٍ غير مدفوع.</p>
         </div>
         <div class="flex gap-2">
-          <button onclick="copyDiscount50List()" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-lg">نسخ القائمة</button>
-          <button onclick="exportDiscount50CSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg">تصدير CSV</button>
+          <button type="button" onclick="copyDiscount50List()" class="bg-blue-900 text-white text-xs font-bold px-4 py-2 rounded-lg">نسخ القائمة</button>
+          <button type="button" onclick="exportDiscount50CSV()" class="bg-emerald-600 text-white text-xs font-bold px-4 py-2 rounded-lg">تصدير CSV</button>
         </div>
       </div>
-
       <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
         <table class="w-full text-sm text-right">
           <thead class="bg-amber-600 text-white text-xs">
             <tr>
-              <th class="p-3">#</th>
-              <th class="p-3">رقم الطعن</th>
-              <th class="p-3">رقم التسجيل</th>
-              <th class="p-3">اللقب والاسم</th>
-              <th class="p-3">رقم الهاتف</th>
-              <th class="
+              <th class="p-3">#</th><th class="p-3">رقم الطعن</th><th class="p-3">رقم التسجيل</th><th class="p-3">اللقب والاسم</th>
+              <th class="p-3">الهاتف</th><th class="p-3">مبلغ الغرامات</th><th class="p-3">الإعفاء (50%)</th>
+              <th class="p-3">المدفوع</th><th class="p-3">المتبقي للدفع</th>
+            </tr>
+          </thead>
+          <tbody id="discount50-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Sessions -->
+    <section id="sec-sessions" class="tab-sec hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-blue-950">إدارة الجلسات واستخراج القوائم الإسمية</h2>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-blue-950 text-white text-xs">
+            <tr>
+              <th class="p-3">رقم الجلسة</th><th class="p-3">العدد</th><th class="p-3">مقبول</th>
+              <th class="p-3">مرفوض</th><th class="p-3">قيد الدراسة</th><th class="p-3 text-center">القائمة الإسمية</th>
+            </tr>
+          </thead>
+          <tbody id="sessions-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. Stats -->
+    <section id="sec-stats" class="tab-sec hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-blue-950">إحصائيات الطعون حسب الطبيعة</h2>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="bg-blue-950 text-white text-xs">
+            <tr>
+              <th class="p-3">طبيعة الطعن</th><th class="p-3">الإجمالي</th><th class="p-3">مقبول</th>
+              <th class="p-3">مرفوض</th><th class="p-3">قيد الدراسة</th>
+            </tr>
+          </thead>
+          <tbody id="stats-tbody" class="divide-y divide-slate-100"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. Justifications -->
+    <section id="sec-justifications" class="tab-sec hidden space-y-4">
+      <h2 class="text-xl font-extrabold text-blue-950">نماذج تسبيب القرارات</h2>
+      <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+        <div class="flex gap-2">
+          <input type="text" id="newJustInput" placeholder="أضف صيغة تسبيب جديدة..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm">
+          <button type="button" onclick="addJustification()" class="bg-blue-900 text-white font-bold px-4 py-2 rounded-lg text-sm">إضافة</button>
+        </div>
+        <ul id="just-list" class="divide-y divide-slate-100 text-sm"></ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal: Add New Appeal -->
+  <div id="addModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 no-print" style="display:none;">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-blue-950">إضافة طعن جديد (بيانات مقدم الطعن)</h3>
+        <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="addForm" onsubmit="saveNewAppeal(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div><label class="block font-bold mb-1">رقم التسجيل *</label><input required id="add_regNo" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">اللقب والاسم *</label><input required id="add_fullName" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">رقم الهاتف *</label><input required id="add_phone" type="tel" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">النشاط</label><input id="add_activity" class="w-full border rounded-lg px-3 py-2"></div>
+        <div class="md:col-span-2"><label class="block font-bold mb-1">عنوان النشاط</label><input id="add_address" class="w-full border rounded-lg px-3 py-2"></div>
+        <div class="md:col-span-2">
+          <label class="block font-bold mb-1">طبيعة الطعن *</label>
+          <select required id="add_reason" class="w-full border rounded-lg px-3 py-2">
+            <option value="إلغاء الزيادات والغرامات على التأخير">إلغاء الزيادات والغرامات على التأخير</option>
+            <option value="إلغاء الاشتراكات">إلغاء الاشتراكات</option>
+            <option value="الطعن في دخل التقاعد">الطعن في دخل التقاعد</option>
+            <option value="الطعن في رفض وصفات العلاج">الطعن في رفض وصفات العلاج</option>
+            <option value="الطعن في رفض طلب الاستفادة من العجز">الطعن في رفض طلب الاستفادة من العجز</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div><label class="block font-bold mb-1">مبلغ الغرامات والزيادات (دج)</label><input id="add_penalties" type="number" step="0.01" value="0" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">مبلغ الاشتراكات (دج)</label><input id="add_contrib" type="number" step="0.01" value="0" class="w-full border rounded-lg px-3 py-2"></div>
+        <div class="md:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-lg bg-slate-200 font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-900 text-white font-bold">حفظ الطعن</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Decision -->
+  <div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 no-print" style="display:none;">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-lg font-extrabold text-blue-950">تحيين قرار اللجنة — <span id="edit_title"></span></h3>
+        <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <form id="editForm" onsubmit="saveDecisionUpdate(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <input type="hidden" id="edit_id">
+        <div><label class="block font-bold mb-1">رقم الجلسة</label><input id="edit_sessionNo" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">تاريخ الجلسة</label><input id="edit_sessionDate" type="date" class="w-full border rounded-lg px-3 py-2"></div>
+        <div>
+          <label class="block font-bold mb-1">قرار اللجنة</label>
+          <select id="edit_decision" class="w-full border rounded-lg px-3 py-2">
+            <option value="">قيد الدراسة</option><option value="مقبول">مقبول</option><option value="مرفوض">مرفوض</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">نسبة الإعفاء</label>
+          <select id="edit_rate" class="w-full border rounded-lg px-3 py-2">
+            <option value="0">0%</option><option value="50">50%</option><option value="100">100%</option>
+          </select>
+        </div>
+        <div><label class="block font-bold mb-1">المبلغ المدفوع (دج)</label><input id="edit_paid" type="number" step="0.01" class="w-full border rounded-lg px-3 py-2"></div>
+        <div><label class="block font-bold mb-1">تاريخ تبليغ القرار</label><input id="edit_notifyDate" type="date" class="w-full border rounded-lg px-3 py-2"></div>
+        <div>
+          <label class="block font-bold mb-1">طريقة التبليغ</label>
+          <select id="edit_notifyMethod" class="w-full border rounded-lg px-3 py-2">
+            <option value="">-- اختر --</option>
+            <option value="بريد موصى عليه مع إشعار بالاستلام">بريد موصى عليه مع إشعار بالاستلام</option>
+            <option value="عون مراقبة معتمد">عون مراقبة معتمد</option>
+            <option value="تسليم مباشر">تسليم مباشر</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div><label class="block font-bold mb-1">تاريخ إيداع طعن اللجنة الوطنية</label><input id="edit_nationalDate" type="date" class="w-full border rounded-lg px-3 py-2"></div>
+        <div class="md:col-span-2"><label class="block font-bold mb-1">تسبيب القرار</label><select id="edit_justification" class="w-full border rounded-lg px-3 py-2"></select></div>
+        <div class="md:col-span-2 flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditModal()" class="px-4 py-2 rounded-lg bg-slate-200 font-bold">إلغاء</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-emerald-600 text-white font-bold">حفظ التحيين</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: PDF Preview -->
+  <div id="pdfModal" class="fixed inset-0 bg-black/60 hidden items-center justify-center z-50 p-4" style="display:none;">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[95vh] overflow-y-auto p-6">
+      <div class="flex justify-between items-center mb-4 no-print">
+        <h3 class="font-extrabold text-blue-950">معاينة قرار اللجنة (PDF)</h3>
+        <div class="flex gap-2">
+          <button type="button" onclick="window.print()" class="bg-blue-900 text-white text-xs font-bold px-4 py-2 rounded-lg">طباعة / PDF</button>
+          <button type="button" onclick="closePDFModal()" class="bg-slate-200 text-xs font-bold px-4 py-2 rounded-lg">إغلاق</button>
+        </div>
+      </div>
+      <div id="pdf-print-area" class="border border-slate-300 p-8 text-sm leading-relaxed space-y-6"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'CASNOS_JIJEL_CRP_2027_V2';
+    const JUST_KEY = 'CASNOS_JIJEL_CRP_JUST_V2';
+    const DEFAULT_JUSTIFICATIONS = [
+      'قبول الطعن، إلغاء زيادات وغرامات التأخير بنسبة 50% وفقا للطعن المبرر من طرف المعني',
+      'قبول الطعن، إلغاء زيادات وغرامات التأخير بنسبة 100% لتوفر ظرف القوة القاهرة في ملف الطعن المقدم',
+      'رفض الطعن، لعدم تبرير أسباب التأخر عن تسديد الاشتراكات في الآجال القانونية',
+      'رفض الطعن، لعدم تبرير أسباب التأخر عن التصريح بالنشاط في الآجال القانونية',
+      'قبول الطعن، إلغاء اشتراكات لسنوات من ... إلى ... طبقا للملف المرفق مع الطعن',
+      'رفض الطعن، عدم إلغاء اشتراكات سنوات من ... إلى ... لعدم وجود ما يبرر عدم ممارسة النشاط'
+    ];
+    const REASONS = [
+      'إلغاء الزيادات والغرامات على التأخير',
+      'إلغاء الاشتراكات',
+      'الطعن في دخل التقاعد',
+      'الطعن في رفض وصفات العلاج',
+      'الطعن في رفض طلب الاستفادة من العجز',
+      'أخرى'
+    ];
+
+    let appeals = [];
+    let justifications = DEFAULT_JUSTIFICATIONS.slice();
+    try {
+      appeals = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const savedJ = JSON.parse(localStorage.getItem(JUST_KEY) || 'null');
+      if (Array.isArray(savedJ) && savedJ.length) justifications = savedJ;
+    } catch (e) {}
+
+    let isFR = false;
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appeals));
+        localStorage.setItem(JUST_KEY, JSON.stringify(justifications));
+      } catch (e) {}
+    }
+
+    function fmtMoney(n) {
+      return (Number(n) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' دج';
+    }
+
+    function calcFinancials(a) {
+      const base = (Number(a.penaltiesAmount) || 0) + (Number(a.contribAmount) || 0);
+      const rate = (Number(a.exemptionRate) || 0) / 100;
+      const exempt = base * rate;
+      const net = Math.max(0, base - exempt);
+      const paid = Number(a.paidAmount) || 0;
+      const remaining = Math.max(0, net - paid);
+      return { base, exempt, net, paid, remaining };
+    }
+
+    function calcDeadline(notifyDate) {
+      if (!notifyDate) return { text: '-', cls: 'text-slate-400' };
+      const d = new Date(notifyDate);
+      d.setDate(d.getDate() + 30);
+      const diff = Math.ceil((d - new Date()) / (1000 * 60 * 60 * 24));
+      if (diff < 0) return { text: 'الأجل منقضي', cls: 'bg-red-100 text-red-700' };
+      if (diff <= 5) return { text: 'قريب (' + diff + ' ي)', cls: 'bg-amber-100 text-amber-800' };
+      return { text: 'داخل الأجل (' + diff + ' ي)', cls: 'bg-emerald-100 text-emerald-700' };
+    }
+
+    function showModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.style.display = 'flex';
+    }
+    function hideModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.style.display = 'none';
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-sec').forEach(s => s.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-slate-600'); });
+      document.getElementById('sec-' + name).classList.remove('hidden');
+      const btn = document.getElementById('tab-' + name);
+      btn.classList.add('tab-active'); btn.classList.remove('text-slate-600');
+      renderAll();
+    }
+
+    function toggleLang() {
+      isFR = !isFR;
+      document.documentElement.dir = isFR ? 'ltr' : 'rtl';
+      document.documentElement.lang = isFR ? 'fr' : 'ar';
+      document.getElementById('langBtn').textContent = isFR ? 'AR' : 'FR';
+    }
+
+    function openAddModal() { document.getElementById('addForm').reset(); showModal('addModal'); }
+    function closeAddModal() { hideModal('addModal'); }
+    function closeEditModal() { hideModal('editModal'); }
+    function closePDFModal() { hideModal('pdfModal'); }
+
+    function saveNewAppeal(e) {
+      e.preventDefault();
+      const nextNum = String(appeals.length + 1).padStart(3, '0') + '/2027';
+      appeals.unshift({
+        id: Date.now().toString(),
+        appealNo: nextNum,
+        filingDate: new Date().toISOString().slice(0, 10),
+        regNo: document.getElementById('add_regNo').value.trim(),
+        fullName: document.getElementById('add_fullName').value.trim(),
+        phone: document.getElementById('add_phone').value.trim(),
+        activity: document.getElementById('add_activity').value.trim(),
+        address: document.getElementById('add_address').value.trim(),
+        reason: document.getElementById('add_reason').value,
+        penaltiesAmount: Number(document.getElementById('add_penalties').value) || 0,
+        contribAmount: Number(document.getElementById('add_contrib').value) || 0,
+        sessionNo: '', sessionDate: '', decision: '', exemptionRate: 0,
+        paidAmount: 0, notifyDate: '', notifyMethod: '', nationalDate: '', justification: ''
+      });
+      saveData(); closeAddModal(); renderAll();
+    }
+
+    function openEditModal(id) {
+      const a = appeals.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('edit_id').value = a.id;
+      document.getElementById('edit_title').textContent = a.appealNo + ' - ' + a.fullName;
+      document.getElementById('edit_sessionNo').value = a.sessionNo || '';
+      document.getElementById('edit_sessionDate').value = a.sessionDate || '';
+      document.getElementById('edit_decision').value = a.decision || '';
+      document.getElementById('edit_rate').value = String(a.exemptionRate || 0);
+      document.getElementById('edit_paid').value = a.paidAmount || 0;
+      document.getElementById('edit_notifyDate').value = a.notifyDate || '';
+      document.getElementById('edit_notifyMethod').value = a.notifyMethod || '';
+      document.getElementById('edit_nationalDate').value = a.nationalDate || '';
+      const sel = document.getElementById('edit_justification');
+      sel.innerHTML = '<option value="">-- اختر التسبيب --</option>' + justifications.map(j => '<option value="' + j + '">' + j + '</option>').join('');
+      sel.value = a.justification || '';
+      showModal('editModal');
+    }
+
+    function saveDecisionUpdate(e) {
+      e.preventDefault();
+      const a = appeals.find(x => x.id === document.getElementById('edit_id').value);
+      if (!a) return;
+      a.sessionNo = document.getElementById('edit_sessionNo').value.trim();
+      a.sessionDate = document.getElementById('edit_sessionDate').value;
+      a.decision = document.getElementById('edit_decision').value;
+      a.exemptionRate = Number(document.getElementById('edit_rate').value) || 0;
+      a.paidAmount = Number(document.getElementById('edit_paid').value) || 0;
+      a.notifyDate = document.getElementById('edit_notifyDate').value;
+      a.notifyMethod = document.getElementById('edit_notifyMethod').value;
+      a.nationalDate = document.getElementById('edit_nationalDate').value;
+      a.justification = document.getElementById('edit_justification').value;
+      saveData(); closeEditModal(); renderAll();
+    }
+
+    function deleteAppeal(id) {
+      if (!confirm('هل تريد حذف هذا الطعن؟')) return;
+      appeals = appeals.filter(x => x.id !== id);
+      saveData(); renderAll();
+    }
+
+    function getDiscount50Unpaid() {
+      return appeals.filter(a => a.reason === 'إلغاء الزيادات والغرامات على التأخير' && a.decision === 'مقبول' && Number(a.exemptionRate) === 50 && calcFinancials(a).remaining > 0);
+    }
+
+    function renderBar(label, count, total, color) {
+      const pct = total ? Math.round((count / total) * 100) : 0;
+      return '<div><div class="flex justify-between text-xs font-bold mb-1"><span>' + label + '</span><span>' + count + ' (' + pct + '%)</span></div><div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden"><div class="h-3 ' + color + ' rounded-full" style="width:' + pct + '%"></div></div></div>';
+    }
+
+    function renderDashboard() {
+      const total = appeals.length;
+      const accepted = appeals.filter(a => a.decision === 'مقبول').length;
+      const rejected = appeals.filter(a => a.decision === 'مرفوض').length;
+      const pending = total - accepted - rejected;
+      const d50 = getDiscount50Unpaid().length;
+
+      document.getElementById('kpi-cards').innerHTML =
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200"><p class="text-xs text-slate-500">إجمالي الطعون</p><p class="text-2xl font-extrabold text-blue-950">' + total + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-emerald-200"><p class="text-xs text-emerald-700">الطعون المقبولة</p><p class="text-2xl font-extrabold text-emerald-700">' + accepted + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-red-200"><p class="text-xs text-red-700">الطعون المرفوضة</p><p class="text-2xl font-extrabold text-red-700">' + rejected + '</p></div>' +
+        '<div class="bg-white p-4 rounded-2xl shadow-sm border border-amber-200"><p class="text-xs text-amber-700">تخفيض 50% غير مسدد</p><p class="text-2xl font-extrabold text-amber-700">' + d50 + '</p></div>';
+
+      document.getElementById('decisionSummary').innerHTML =
+        renderBar('مقبول', accepted, total, 'bg-emerald-600') +
+        renderBar('مرفوض', rejected, total, 'bg-red-600') +
+        renderBar('قيد الدراسة', pending, total, 'bg-slate-400');
+
+      document.getElementById('reasonSummary').innerHTML = REASONS.map(r => {
+        const c = appeals.filter(a => a.reason === r).length;
+        return renderBar(r, c, total, 'bg-blue-900');
+      }).join('');
+    }
+
+    function renderAppeals() {
+      const q = (document.getElementById('searchInput').value || '').toLowerCase();
+      const dec = document.getElementById('filterDecision').value;
+      const list = appeals.filter(a => {
+        const matchQ = !q || [a.fullName, a.regNo, a.phone, a.appealNo].join(' ').toLowerCase().includes(q);
+        const matchD = !dec || (dec === 'قيد الدراسة' ? !a.decision : a.decision === dec);
+        return matchQ && matchD;
+      });
+      document.getElementById('appeals-tbody').innerHTML = list.map(a => {
+        const f = calcFinancials(a);
+        const dl = calcDeadline(a.notifyDate);
+        const decBadge = a.decision === 'مقبول' ? 'bg-emerald-100 text-emerald-700' : a.decision === 'مرفوض' ? 'bg-red-100 text-red-700' : 'bg-slate-100 text-slate-600';
+        return '<tr class="hover:bg-slate-50"><td class="p-3 font-bold">' + a.appealNo + '</td><td class="p-3">' + (a.sessionNo || '-') + '</td><td class="p-3">' + a.regNo + '</td><td class="p-3 font-semibold">' + a.fullName + '</td><td class="p-3"><a href="tel:' + a.phone + '" class="text-blue-700 font-bold underline">' + (a.phone || '-') + '</a></td><td class="p-3 text-xs">' + a.reason + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + decBadge + '">' + (a.decision || 'قيد الدراسة') + '</span></td><td class="p-3">' + (a.exemptionRate || 0) + '%</td><td class="p-3 font-bold">' + fmtMoney(f.remaining) + '</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs font-bold ' + dl.cls + '">' + dl.text + '</span></td><td class="p-3 flex gap-1 justify-center"><button type="button" onclick="openEditModal(\'' + a.id + '\')" class="bg-blue-900 text-white text-xs px-2 py-1 rounded">تحيين</button><button type="button" onclick="openPDF(\'' + a.id + '\')" class="bg-amber-500 text-blue-950 text-xs px-2 py-1 rounded font-bold">PDF</button><button type="button" onclick="deleteAppeal(\'' + a.id + '\')" class="bg-red-100 text-red-700 text-xs px-2 py-1 rounded">حذف</button></td></tr>';
+      }).join('') || '<tr><td colspan="11" class="p-6 text-center text-slate-400">لا توجد طعون مسجلة بعد.</td></tr>';
+    }
+
+    function renderDiscount50() {
+      const list = getDiscount50Unpaid();
+      document.getElementById('discount50-tbody').innerHTML = list.map((a, i) => {
+        const f = calcFinancials(a);
+        return '<tr><td class="p-3">' + (i + 1) + '</td><td class="p-3 font-bold">' + a.appealNo + '</td><td class="p-3">' + a.regNo + '</td><td class="p-3 font-semibold">' + a.fullName + '</td><td class="p-3"><a href="tel:' + a.phone + '" class="text-blue-700 underline font-bold">' + a.phone + '</a></td><td class="p-3">' + fmtMoney(a.penaltiesAmount) + '</td><td class="p-3 text-emerald-700 font-bold">' + fmtMoney(f.exempt) + '</td><td class="p-3">' + fmtMoney(f.paid) + '</td><td class="p-3 text-red-700 font-extrabold">' + fmtMoney(f.remaining) + '</td></tr>';
+      }).join('') || '<tr><td colspan="9" class="p-6 text-center text-slate-400">لا يوجد مستفيدون غير مسددين حالياً.</td></tr>';
+    }
+
+    function copyDiscount50List() {
+      const text = getDiscount50Unpaid().map((a, i) => (i+1) + '\t' + a.appealNo + '\t' + a.regNo + '\t' + a.fullName + '\t' + a.phone + '\t' + calcFinancials(a).remaining.toFixed(2)).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText('رقم\tرقم الطعن\tرقم التسجيل\tاللقب والاسم\tالهاتف\tالمتبقي\n' + text);
+      alert('تم نسخ القائمة بنجاح!');
+    }
+
+    function exportDiscount50CSV() {
+      let csv = '\uFEFFرقم الطعن,رقم التسجيل,اللقب والاسم,الهاتف,المبلغ المتبقي\n';
+      getDiscount50Unpaid().forEach(a => csv += '"' + a.appealNo + '","' + a.regNo + '","' + a.fullName + '","' + a.phone + '","' + calcFinancials(a).remaining.toFixed(2) + '"\n');
+      downloadFile(csv, 'discount_50_unpaid.csv');
+    }
+
+    function renderSessions() {
+      const map = {};
+      appeals.forEach(a => { const s = a.sessionNo || 'بدون جلسة'; if (!map[s]) map[s] = []; map[s].push(a); });
+      document.getElementById('sessions-tbody').innerHTML = Object.entries(map).map(([s, list]) => {
+        const acc = list.filter(x => x.decision === 'مقبول').length;
+        const rej = list.filter(x => x.decision === 'مرفوض').length;
+        return '<tr><td class="p-3 font-bold">' + s + '</td><td class="p-3">' + list.length + '</td><td class="p-3 text-emerald-700 font-bold">' + acc + '</td><td class="p-3 text-red-700 font-bold">' + rej + '</td><td class="p-3">' + (list.length - acc - rej) + '</td><td class="p-3 text-center"><button type="button" onclick="copySessionList(\'' + s.replace(/'/g, '') + '\')" class="bg-blue-900 text-white text-xs px-3 py-1.5 rounded-lg font-bold">نسخ القائمة</button></td></tr>';
+      }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">لا توجد جلسات بعد.</td></tr>';
+    }
+
+    function copySessionList(s) {
+      const text = appeals.filter(a => (a.sessionNo || 'بدون جلسة') === s).map((a, i) => (i+1) + '\t' + a.appealNo + '\t' + a.regNo + '\t' + a.fullName + '\t' + a.phone + '\t' + a.reason + '\t' + (a.decision || 'قيد الدراسة')).join('\n');
+      if (navigator.clipboard) navigator.clipboard.writeText('القائمة الإسمية للجلسة: ' + s + '\n' + text);
+      alert('تم نسخ القائمة الإسمية!');
+    }
+
+    function renderStats() {
+      document.getElementById('stats-tbody').innerHTML = REASONS.map(r => {
+        const sub = appeals.filter(a => a.reason === r);
+        const acc = sub.filter(a => a.decision === 'مقبول').length;
+        const rej = sub.filter(a => a.decision === 'مرفوض').length;
+        return '<tr><td class="p-3 font-semibold">' + r + '</td><td class="p-3 font-bold">' + sub.length + '</td><td class="p-3 text-emerald-700 font-bold">' + acc + '</td><td class="p-3 text-red-700 font-bold">' + rej + '</td><td class="p-3">' + (sub.length - acc - rej) + '</td></tr>';
+      }).join('');
+    }
+
+    function renderJustifications() {
+      document.getElementById('just-list').innerHTML = justifications.map((j, i) => '<li class="py-2 flex justify-between items-center gap-2"><span>' + j + '</span><button type="button" onclick="removeJust(' + i + ')" class="text-red-600 text-xs font-bold">حذف</button></li>').join('');
+    }
+    function addJustification() {
+      const v = document.getElementById('newJustInput').value.trim();
+      if (!v) return; justifications.push(v); document.getElementById('newJustInput').value = ''; saveData(); renderJustifications();
+    }
+    function removeJust(i) { justifications.splice(i, 1); saveData(); renderJustifications(); }
+
+    function openPDF(id) {
+      const a = appeals.find(x => x.id === id);
+      if (!a) return;
+      const f = calcFinancials(a);
+      document.getElementById('pdf-print-area').innerHTML =
+        '<div class="text-center border-b-2 border-blue-950 pb-4"><p class="font-bold">الجمهورية الجزائرية الديمقراطية الشعبية</p><p class="font-bold text-blue-950">الصندوق الوطني للضمان الاجتماعي لغير الأجراء — الوكالة الولائية جيجل</p><p class="text-base font-extrabold mt-2 underline">قرار اللجنة المحلية المؤهلة للطعن المسبق CRPLQ</p></div>' +
+        '<div class="grid grid-cols-2 gap-3 text-xs"><p><strong>رقم الطعن:</strong> ' + a.appealNo + '</p><p><strong>رقم الجلسة:</strong> ' + (a.sessionNo || '—') + '</p><p><strong>اللقب والاسم:</strong> ' + a.fullName + '</p><p><strong>رقم التسجيل:</strong> ' + a.regNo + '</p><p><strong>رقم الهاتف:</strong> ' + (a.phone || '—') + '</p><p><strong>النشاط:</strong> ' + (a.activity || '—') + '</p><p class="col-span-2"><strong>طبيعة الطعن:</strong> ' + a.reason + '</p></div>' +
+        '<div class="bg-slate-50 border p-4 rounded-lg space-y-2"><p><strong>قرار اللجنة:</strong> ' + (a.decision || 'قيد الدراسة') + '</p><p><strong>نسبة الإعفاء:</strong> ' + (a.exemptionRate || 0) + '% — <strong>مبلغ الإعفاء:</strong> ' + fmtMoney(f.exempt) + '</p><p><strong>المتبقي بعد الدفع:</strong> ' + fmtMoney(f.remaining) + '</p><p><strong>التسبيب:</strong> ' + (a.justification || '—') + '</p></div>' +
+        '<div class="flex justify-between pt-8 text-xs font-bold"><p>جيجل في: ' + new Date().toISOString().slice(0,10) + '</p><p>رئيس اللجنة المحلية للطعن المسبق</p></div>';
+      showModal('pdfModal');
+    }
+
+    function downloadFile(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+    }
+
+    function exportCSV() {
+      let csv = '\uFEFFرقم الطعن,رقم الجلسة,رقم التسجيل,اللقب والاسم,الهاتف,طبيعة الطعن,القرار,نسبة الإعفاء,الغرامات,الاشتراكات,المدفوع\n';
+      appeals.forEach(a => csv += '"' + a.appealNo + '","' + a.sessionNo + '","' + a.regNo + '","' + a.fullName + '","' + a.phone + '","' + a.reason + '","' + a.decision + '","' + a.exemptionRate + '","' + a.penaltiesAmount + '","' + a.contribAmount + '","' + a.paidAmount + '"\n');
+      downloadFile(csv, 'GESTION_CRP_2027.csv');
+    }
+
+    function importCSV(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        ev.target.result.split('\n').slice(1).filter(Boolean).forEach(line => {
+          const c = line.split(',').map(x => x.replace(/^"|"$/g, '').trim());
+          if (c[3]) appeals.push({ id: Date.now() + Math.random().toString(), appealNo: c[0], sessionNo: c[1], regNo: c[2], fullName: c[3], phone: c[4], reason: c[5], decision: c[6], exemptionRate: Number(c[7])||0, penaltiesAmount: Number(c[8])||0, contribAmount: Number(c[9])||0, paidAmount: Number(c[10])||0 });
+        });
+        saveData(); renderAll(); alert('تم الاستيراد بنجاح!');
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    function renderAll() {
+      renderDashboard(); renderAppeals(); renderDiscount50(); renderSessions(); renderStats(); renderJustifications();
+    }
+    window.addEventListener('DOMContentLoaded', renderAll);
+    renderAll();
+  </script>
+</body>
+</html>
